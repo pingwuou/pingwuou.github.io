@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大学生科研素养和科学方法</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #16a085;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        header {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .date {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 课程导航菜单 */
+        .course-nav {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .course-nav a {
+            display: inline-block;
+            padding: 8px 18px;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 100px;
+            max-width: 150px;
+            text-align: center;
+        }
+        
+        .course-nav a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .course-nav a.active {
+            background: var(--accent);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* 主要内容区域 */
+        main {
+            padding: 0 30px 40px;
+        }
+        
+        .lecture {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .lecture:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        h2 {
+            color: var(--secondary);
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 12px;
+            color: var(--accent);
+        }
+        
+        .video-section {
+            margin-bottom: 25px;
+            border: 1px solid #eaeaea;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .video-section:hover {
+            border-color: var(--primary);
+        }
+        
+        .video-header {
+            background: #f5f9ff;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+        
+        .video-header:hover {
+            background: #e3f2fd;
+        }
+        
+        .video-header h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .video-header i {
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+        
+        .video-header.active i {
+            transform: rotate(180deg);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .video-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .placeholder {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #6c757d;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .placeholder i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #adb5bd;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--secondary);
+            color: white;
+            margin-top: 30px;
+            border-top: 4px solid var(--accent);
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .course-nav a {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                min-width: 80px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .lecture {
+                padding: 20px 15px;
+            }
+            
+            main {
+                padding: 0 15px 30px;
+            }
+            
+            .video-header h3 {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 20px 15px;
+            }
+            
+            .course-nav {
+                margin: 15px 10px;
+                padding: 10px;
+            }
+            
+            .course-nav a {
+                min-width: 70px;
+                padding: 6px 8px;
+                font-size: 0.8rem;
+            }
+            
+            .video-header {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> 大学生科研素养和科学方法</h1>
+            <p class="date">2025年8月7日</p>
+        </header>
+        
+        <div class="course-nav">
+            <a href="#第一讲-科学和科学素养" class="active">第一讲</a>
+            <a href="#第二讲-科技史反思">第二讲</a>
+            <a href="#第三讲-科学和人文的冲突">第三讲</a>
+            <a href="#第四讲-科学和人文的融合">第四讲</a>
+            <a href="#第五讲-科学伦理和价值观">第五讲</a>
+            <a href="#第六讲-科学研究的规律导论">第六讲</a>
+            <a href="#第七讲-科研思路及论文写作技巧">第七讲</a>
+            <a href="#第八讲-科学研究的一般过程">第八讲</a>
+            <a href="#第九讲-科学和科学家的评价">第九讲</a>
+        </div>
+        
+        <main>
+            <!-- 第一讲 -->
+            <section id="第一讲-科学和科学素养" class="lecture">
+                <h2><i class="fas fa-flask"></i> 第一讲：科学和科学素养</h2>
+                
+                <div class="video-section">
+                    <div class="video-header" data-target="video1">
+                        <h3><i class="fas fa-play-circle"></i> 1.1 自私的基因</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div id="video1" class="video-container">
+                        <iframe 
+                            src="https://www.bilibili.com/video/BV16p4y1S7bg/" 
+                            scrolling="no" 
+                            border="0" 
+                            frameborder="no" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+                
+                <div class="video-section">
+                    <div class="video-header" data-target="video2">
+                        <h3><i class="fas fa-play-circle"></i> 1.2 斯波特有只胳膊！</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div id="video2" class="video-container">
+                        <iframe 
+                            src="https://www.bilibili.com/video/BV1mX4y1A7qX/" 
+                            scrolling="no" 
+                            border="0" 
+                            frameborder="no" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 第二讲 -->
+            <section id="第二讲-科技史反思" class="lecture">
+                <h2><i class="fas fa-history"></i> 第二讲：科技史反思</h2>
+                
+                <div class="video-section">
+                    <div class="video-header" data-target="video3">
+                        <h3><i class="fas fa-play-circle"></i> 2.1 人类简史</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div id="video3" class="video-container">
+                        <iframe 
+                            src="https://www.bilibili.com/video/BV1g4411M7zs/" 
+                            scrolling="no" 
+                            border="0" 
+                            frameborder="no" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+                
+                <div class="video-section">
+                    <div class="video-header" data-target="video4">
+                        <h3><i class="fas fa-play-circle"></i> 2.2 9分钟回顾人类科技史</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div id="video4" class="video-container">
+                        <iframe 
+                            src="https://www.bilibili.com/video/av41230943/" 
+                            scrolling="no" 
+                            border="0" 
+                            frameborder="no" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+                
+                <div class="video-section">
+                    <div class="video-header" data-target="video5">
+                        <h3><i class="fas fa-play-circle"></i> 2.3 史前教室 人类起源</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div id="video5" class="video-container">
+                        <iframe 
+                            src="https://www.bilibili.com/video/BV114411K7PD/" 
+                            scrolling="no" 
+                            border="0" 
+                            frameborder="no" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 第三讲 -->
+            <section id="第三讲-科学和人文的冲突" class="lecture">
+                <h2><i class="fas fa-balance-scale"></i> 第三讲：科学和人文的冲突</h2>
+                <div class="placeholder">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>内容即将更新</h3>
+                    <p>讲师正在准备本讲内容，请稍后查看</p>
+                </div>
+            </section>
+            
+            <!-- 第四讲 -->
+            <section id="第四讲-科学和人文的融合" class="lecture">
+                <h2><i class="fas fa-hands-helping"></i> 第四讲：科学和人文的融合</h2>
+                <div class="placeholder">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>内容即将更新</h3>
+                    <p>讲师正在准备本讲内容，请稍后查看</p>
+                </div>
+            </section>
+            
+            <!-- 第五讲 -->
+            <section id="第五讲-科学伦理和价值观" class="lecture">
+                <h2><i class="fas fa-hand-holding-heart"></i> 第五讲：科学伦理和价值观</h2>
+                <div class="placeholder">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>内容即将更新</h3>
+                    <p>讲师正在准备本讲内容，请稍后查看</p>
+                </div>
+            </section>
+            
+            <!-- 第六讲 -->
+            <section id="第六讲-科学研究的规律导论" class="lecture">
+                <h2><i class="fas fa-search"></i> 第六讲：科学研究的规律导论</h2>
+                <div class="placeholder">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>内容即将更新</h3>
+                    <p>讲师正在准备本讲内容，请稍后查看</p>
+                </div>
+            </section>
+            
+            <!-- 第七讲 -->
+            <section id="第七讲-科研思路及论文写作技巧" class="lecture">
+                <h2><i class="fas fa-pen-fancy"></i> 第七讲：科研思路及论文写作技巧</h2>
+                <div class="placeholder">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>内容即将更新</h3>
+                    <p>讲师正在准备本讲内容，请稍后查看</p>
+                </div>
+            </section>
+            
+            <!-- 第八讲 -->
+            <section id="第八讲-科学研究的一般过程" class="lecture">
+                <h2><i class="fas fa-cogs"></i> 第八讲：科学研究的一般过程</h2>
+                <div class="placeholder">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>内容即将更新</h3>
+                    <p>讲师正在准备本讲内容，请稍后查看</p>
+                </div>
+            </section>
+            
+            <!-- 第九讲 -->
+            <section id="第九讲-科学和科学家的评价" class="lecture">
+                <h2><i class="fas fa-star"></i> 第九讲：科学和科学家的评价</h2>
+                <div class="placeholder">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>内容即将更新</h3>
+                    <p>讲师正在准备本讲内容，请稍后查看</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2025 大学生科研素养与科学方法课程 | 设计：DeepSeek-R1</p>
+            <p><i class="fas fa-sync-alt"></i> 最后更新：2025年8月17日</p>
+        </footer>
+    </div>
+
+    <script>
+        // 视频展开/折叠功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const videoHeaders = document.querySelectorAll('.video-header');
+            
+            videoHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const videoContainer = document.getElementById(targetId);
+                    
+                    // 切换当前视频容器
+                    videoContainer.classList.toggle('active');
+                    this.classList.toggle('active');
+                    
+                    // 关闭其他视频容器
+                    videoHeaders.forEach(otherHeader => {
+                        if (otherHeader !== header) {
+                            const otherTargetId = otherHeader.getAttribute('data-target');
+                            const otherContainer = document.getElementById(otherTargetId);
+                            
+                            otherContainer.classList.remove('active');
+                            otherHeader.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            // 导航菜单高亮
+            const navLinks = document.querySelectorAll('.course-nav a');
+            const sections = document.querySelectorAll('.lecture');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.scrollY >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // 平滑滚动
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 更新导航菜单高亮
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 默认打开第一个视频
+            const firstVideoHeader = document.querySelector('.video-header');
+            if (firstVideoHeader) {
+                const firstTargetId = firstVideoHeader.getAttribute('data-target');
+                const firstContainer = document.getElementById(firstTargetId);
+                
+                firstContainer.classList.add('active');
+                firstVideoHeader.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
